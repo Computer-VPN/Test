@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dataman — Ubuntu File & Package Manager</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0d1117; color: #c9d1d9; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+    h1 { color: #58a6ff; font-size: 2.4rem; margin-bottom: 4px; }
+    h2 { color: #fff; font-size: 1.2rem; margin-bottom: 8px; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    pre { background: #090c10; border: 1px solid #30363d; padding: 14px; border-radius: 6px; overflow-x: auto; color: #79c0ff; }
+  </style>
+</head>
+<body>
+  <h1>dataman</h1>
+  <p>Background File Manager &amp; Custom Package Repository for Ubuntu Linux</p>
+
+  <div class="card">
+    <h2>1. Install via APT</h2>
+    <pre>echo "deb [trusted=yes] https://YOUR_USERNAME.github.io/YOUR_REPO ./" | sudo tee /etc/apt/sources.list.d/dataman.list
+sudo apt update
+sudo apt install lin-dataman-ubuntu</pre>
+  </div>
+
+  <div class="card">
+    <h2>2. Install Packages with Pacman</h2>
+    <pre>sudo pacman install powershell</pre>
+  </div>
+
+  <div class="card">
+    <h2>3. Manage System Files</h2>
+    <pre>dataman organize ~/Downloads
+dataman backup ~/Documents
+dataman find report.pdf /home
+dataman status</pre>
+  </div>
+</body>
+</html>
