@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install build tools
-        run: sudo apt-get update && sudo apt-get install -y dpkg-dev
+        run: sudo apt-get update && sudo apt-get install -y dpkg-dev apt-utils
 
       - name: Build lin-dataman-ubuntu.deb and APT index
         run: |
@@ -148,7 +148,7 @@ jobs:
 
           cat <<EOF > pkg/DEBIAN/control
           Package: lin-dataman-ubuntu
-          Version: 1.0.0
+          Version: 1.0.1
           Section: utils
           Priority: optional
           Architecture: all
@@ -159,7 +159,9 @@ jobs:
 
           dpkg-deb --build pkg public/lin-dataman-ubuntu.deb
           cd public
-          dpkg-scanpackages . /dev/null | gzip -9c > Packages.gz
+          dpkg-scanpackages . /dev/null > Packages
+          gzip -9c Packages > Packages.gz
+          apt-ftparchive release . > Release
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
