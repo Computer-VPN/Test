@@ -1,0 +1,11 @@
+{
+  "name": "Sortout Windows GUI Development",
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "Sortout noVNC Desktop",
+      "onAutoForward": "notify"
+    }
+  },
+  "postStartCommand": "bash start-desktop.sh"
+}
