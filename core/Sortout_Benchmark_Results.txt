@@ -1,0 +1,5 @@
+Command: ./Sortout
+Successful runs: 100000
+Total time: 304806135 microseconds
+Average time: 3048.061 microseconds
+-----------------------------
